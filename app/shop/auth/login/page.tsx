@@ -325,7 +325,7 @@ function CustomerLoginForm() {
               </div>
 
               <a
-                href="https://energymaxgroup.com/cabinet"
+                href="https://cabinet.energymaxgroup.in/cabinet/registration"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-xl bg-white border border-[#2D5A1E]/15 text-[#172B15] text-[10px] font-bold uppercase tracking-wider hover:bg-[#172B15] hover:text-white transition-all shadow-xs shrink-0 flex items-center space-x-1"
