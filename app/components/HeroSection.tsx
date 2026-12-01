@@ -45,7 +45,7 @@ export default function LuxuryHeroBanner() {
             transition={{ duration: 0.6 }}
             className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#8CC63F]/20 border border-[#8CC63F]/40 backdrop-blur-md"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#8CC63F]" />
+            
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#8CC63F]">
               Advanced Patented Probiotics
             </span>

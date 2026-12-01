@@ -6,6 +6,7 @@ import { CartProvider } from "@/context/cart-context";
 import { WishlistProvider } from "@/context/wishlist-context";
 import { CustomerNotificationProvider } from "@/context/customer-notification-context";
 import ReferralTracker from "./components/affiliate/ReferralTracker";
+import GstAnnouncementModal from "./components/modals/GstAnnouncementModal";
 
 
 export const metadata: Metadata = {
@@ -80,6 +81,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-brand-ivory text-brand-charcoal antialiased selection:bg-brand-green selection:text-white">
         {/* Invisible referral tracker with Suspense wrapper */}
+        <GstAnnouncementModal/>
         <Suspense fallback={null}>
           <ReferralTracker/>
         </Suspense>
