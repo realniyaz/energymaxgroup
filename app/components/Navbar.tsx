@@ -367,7 +367,7 @@ export default function LuxuryNavbar() {
                 </div>
               ) : (
                 <Link
-                  href="/shop/auth/login"
+                  href="https://cabinet.energymaxgroup.in/cabinet/login"
                   className="flex items-center space-x-1 px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#8CC63F] text-[#172B15] font-bold tracking-wider uppercase text-[9px] sm:text-[10px] shadow-sm hover:bg-[#7AB82A] transition-all cursor-pointer shrink-0"
                 >
                   <User className="w-3 h-3" />
@@ -724,7 +724,7 @@ export default function LuxuryNavbar() {
                   </div>
                 ) : (
                   <Link
-                    href="/shop/auth/login"
+                    href="https://cabinet.energymaxgroup.in/cabinet/login"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="w-full py-3 rounded-2xl bg-[#172B15] text-white text-xs font-bold uppercase tracking-widest flex items-center justify-center space-x-2 shadow-sm active:scale-[0.98] transition-transform"
                   >
