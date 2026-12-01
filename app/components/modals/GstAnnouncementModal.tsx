@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { X, ShieldCheck, ArrowRight, Landmark, CheckCircle2 } from "lucide-react";
+import { X } from "lucide-react";
 
 const STORAGE_KEY = "em_maxilin_hsn_2106_announcement_seen";
 
@@ -12,50 +12,48 @@ const backdropVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.25, ease: [0.4, 0, 1, 1], delay: 0.05 },
+    transition: { duration: 0.22, ease: [0.4, 0, 1, 1], delay: 0.04 },
   },
 };
 
 const modalVariants: Variants = {
   hidden: {
     opacity: 0,
-    scale: 0.93,
-    y: 22,
+    scale: 0.96,
+    y: 14,
   },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
     transition: {
-      type: "spring",
-      stiffness: 340,
-      damping: 28,
-      mass: 0.85,
-      staggerChildren: 0.06,
-      delayChildren: 0.08,
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.05,
+      delayChildren: 0.06,
     },
   },
   exit: {
     opacity: 0,
-    scale: 0.95,
-    y: 14,
+    scale: 0.97,
+    y: 10,
     transition: {
-      duration: 0.22,
+      duration: 0.2,
       ease: [0.4, 0, 1, 1],
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -67,7 +65,7 @@ export default function GstAnnouncementModal() {
     if (!hasSeen) {
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 650);
+      }, 600);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -103,123 +101,108 @@ export default function GstAnnouncementModal() {
           aria-modal="true"
           aria-labelledby="gst-modal-title"
         >
-          {/* Smooth Glass Backdrop */}
+          {/* Backdrop */}
           <motion.div
             variants={backdropVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
             onClick={handleClose}
-            className="fixed inset-0 bg-[#172B15]/65 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#172B15]/60 backdrop-blur-xs"
           />
 
-          {/* Main Corporate Modal Surface */}
+          {/* Modal Container */}
           <motion.div
             variants={modalVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="relative z-10 w-full max-w-lg bg-white rounded-3xl border border-[#2D5A1E]/20 shadow-[0_25px_70px_-15px_rgba(23,43,21,0.35)] overflow-hidden text-[#172B15]"
+            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-[#2D5A1E]/20 shadow-2xl overflow-hidden text-[#172B15]"
           >
-            {/* Top Brand Accent Bar */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#172B15] via-[#2D5A1E] to-[#8CC63F]" />
+            {/* Top Corporate Accent Bar */}
+            <div className="h-1 w-full bg-[#2D5A1E]" />
 
-            {/* Subtle Ambient Radial Glow */}
-            <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-48 bg-[#8CC63F]/10 rounded-full blur-3xl" />
-
-            {/* Tactile Cross Button */}
-            <motion.button
+            {/* Top-Right Close Button */}
+            <button
               type="button"
               onClick={handleClose}
-              whileHover={{ scale: 1.06, rotate: 90 }}
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.2 }}
               aria-label="Close announcement"
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#FAFAF7] hover:bg-[#F2F8ED] border border-neutral-200/90 hover:border-[#2D5A1E]/30 flex items-center justify-center text-neutral-500 hover:text-[#172B15] transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2D5A1E]/30"
+              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAFAF7] hover:bg-neutral-200/80 border border-neutral-200 flex items-center justify-center text-neutral-500 hover:text-[#172B15] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
-            </motion.button>
+            </button>
 
-            <div className="relative p-6 sm:p-8 space-y-6">
-              {/* Brand Logo & Official Header */}
+            <div className="p-6 sm:p-8 space-y-6">
+              {/* Centered Brand & Title Block */}
               <motion.div
                 variants={itemVariants}
-                className="flex flex-col items-center text-center space-y-3 pt-1"
+                className="flex flex-col items-center text-center space-y-2.5"
               >
-                <div className="relative w-14 h-14 flex items-center justify-center rounded-2xl bg-[#FAFAF7] border border-[#2D5A1E]/10 p-1.5 shadow-2xs">
+                <div className="relative w-12 h-12">
                   <Image
                     src="/icon.png"
                     alt="EnergyMax Group"
                     fill
-                    sizes="56px"
-                    className="object-contain p-1"
+                    sizes="48px"
+                    className="object-contain"
                     priority
                   />
                 </div>
 
-                <div className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-[#F2F8ED] border border-[#8CC63F]/45">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#2D5A1E]" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#2D5A1E]">
-                    Official Regulatory Update
-                  </span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#2D5A1E]">
+                  Official Regulatory Notice
+                </span>
 
-                <div className="space-y-1">
-                  <h2
-                    id="gst-modal-title"
-                    className="text-2xl sm:text-3xl font-light tracking-tight text-[#172B15]"
-                  >
-                    Congratulations!
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-500 font-medium">
-                    Tax Rationalization Notice for{" "}
-                    <span className="text-[#172B15] font-bold">maXilin</span>
-                  </p>
-                </div>
+                <h2
+                  id="gst-modal-title"
+                  className="text-2xl sm:text-3xl font-light tracking-tight text-[#172B15]"
+                >
+                  Congratulations!
+                </h2>
+
+                <p className="text-xs sm:text-sm text-neutral-500">
+                  Tax Rationalization Update for{" "}
+                  <span className="font-semibold text-[#172B15]">maXilin</span>
+                </p>
               </motion.div>
 
-              {/* High-Contrast Regulatory Data Cards */}
+              {/* Equal-Height Symmetric Data Columns */}
               <motion.div
                 variants={itemVariants}
-                className="grid grid-cols-2 gap-3 sm:gap-4"
+                className="grid grid-cols-2 gap-3"
               >
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#FAFAF7] border border-[#2D5A1E]/15 text-center space-y-1.5 transition-colors hover:border-[#2D5A1E]/30">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400 block">
-                    HSN Classification
+                <div className="p-4 rounded-xl bg-[#FAFAF7] border border-neutral-200/90 flex flex-col items-center justify-center text-center">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-500">
+                    HSN Code
                   </span>
-                  <p className="text-2xl sm:text-[26px] font-bold font-mono tracking-tight tabular-nums text-[#172B15]">
+                  <span className="text-2xl font-bold font-mono tabular-nums text-[#172B15] mt-1">
                     2106
-                  </p>
-                  <span className="inline-flex items-center justify-center space-x-1 text-[11px] text-[#2D5A1E] font-medium">
-                    <CheckCircle2 className="w-3 h-3 text-[#639E1F]" />
-                    <span>maXilin Series</span>
+                  </span>
+                  <span className="text-[11px] text-neutral-500 mt-0.5">
+                    maXilin
                   </span>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#F2F8ED] to-[#E8F3DF]/70 border border-[#639E1F]/35 text-center space-y-1.5 shadow-2xs">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2D5A1E] block">
-                    Revised GST Rate
+                <div className="p-4 rounded-xl bg-[#F2F8ED] border border-[#2D5A1E]/25 flex flex-col items-center justify-center text-center">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2D5A1E]">
+                    Revised Tax Rate
                   </span>
-                  <p className="text-2xl sm:text-[26px] font-bold font-mono tracking-tight tabular-nums text-[#172B15]">
-                    5%
-                  </p>
-                  <span className="inline-flex items-center justify-center space-x-1.5 text-[11px] text-[#2D5A1E] font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#639E1F] animate-pulse" />
-                    <span>Min. General Slab</span>
+                  <span className="text-2xl font-bold font-mono tabular-nums text-[#172B15] mt-1">
+                    5% GST
+                  </span>
+                  <span className="text-[11px] text-[#2D5A1E] font-medium mt-0.5">
+                    Min. General Slab
                   </span>
                 </div>
               </motion.div>
 
-              {/* Government of India Acknowledgment Card */}
+              {/* Formal Corporate Statement */}
               <motion.div
                 variants={itemVariants}
-                className="p-4 sm:p-4.5 rounded-2xl bg-[#FAFAF7] border border-neutral-200/80 flex items-start space-x-3.5"
+                className="p-4 rounded-xl bg-[#FAFAF7] border border-neutral-200/80 text-center"
               >
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#2D5A1E]/15 flex items-center justify-center shrink-0 mt-0.5 text-[#2D5A1E] shadow-2xs">
-                  <Landmark className="w-4 h-4" />
-                </div>
                 <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
-                  Our flagship product{" "}
+                  Our product{" "}
                   <strong className="text-[#172B15] font-semibold">
                     maXilin
                   </strong>{" "}
@@ -232,29 +215,28 @@ export default function GstAnnouncementModal() {
                   We extend our sincere gratitude to the{" "}
                   <strong className="text-[#172B15] font-semibold">
                     Government of India
-                  </strong>{" "}
-                  for this progressive initiative.
+                  </strong>
+                  .
                 </p>
               </motion.div>
 
-              {/* Primary & Secondary Action Footer */}
+              {/* Equal-Height Action Buttons */}
               <motion.div
                 variants={itemVariants}
-                className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 pt-1"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 <Link
                   href="/shop"
                   onClick={handleClose}
-                  className="w-full py-3.5 px-6 rounded-2xl bg-[#172B15] hover:bg-[#2D5A1E] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-widest transition-all flex items-center justify-center space-x-2 shadow-lg shadow-[#172B15]/15 group"
+                  className="h-11 px-5 rounded-xl bg-[#172B15] hover:bg-[#2D5A1E] text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center text-center"
                 >
-                  <span>Shop maXilin</span>
-                  <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-200" />
+                  Shop maXilin
                 </Link>
 
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-[0.98] text-neutral-700 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shrink-0"
+                  className="h-11 px-5 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center text-center cursor-pointer"
                 >
                   Continue
                 </button>
