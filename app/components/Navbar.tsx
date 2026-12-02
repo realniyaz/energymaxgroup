@@ -34,6 +34,7 @@ import { useCustomerNotifications } from "@/context/customer-notification-contex
 import CartDrawer from "./cart/CartDrawer";
 import NotificationBell from "./notifications/NotificationBell";
 import { CATALOG_PRODUCTS, CatalogProduct } from "@/data/catalogProducts";
+import TopAnnouncementBar from "./storefront/TopAnnouncementBar";
 
 // Demographic Collections for Products Dropdown
 const productCategories = [
@@ -204,6 +205,7 @@ export default function LuxuryNavbar() {
   return (
     <>
       <header className="w-full sticky top-0 z-40 shadow-sm font-sans max-w-full">
+        <TopAnnouncementBar/>
         {/* Tier 1: Utility Bar */}
         <div className="bg-[#1C3119] text-[#F2F7EC] text-xs py-1.5 sm:py-2 px-3 sm:px-8 lg:px-12 border-b border-[#2D5A1E]/30">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">

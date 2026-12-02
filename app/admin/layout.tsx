@@ -37,7 +37,10 @@ import {
   ReceiptIcon,
   PercentIcon,
   IndianRupeeIcon,
-  SearchCheckIcon
+  SearchCheckIcon,
+  MegaphoneIcon,
+  NewspaperIcon,
+  GalleryThumbnailsIcon
 } from "lucide-react";
 import { AdminAuthProvider, useAdminAuth } from "@/context/admin-auth-context";
 import { 
@@ -174,6 +177,9 @@ function AdminLayoutContent({ children }: AdminLayoutProps) {
     },
     { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
     { href: "/admin/coupons", label: "Coupons", icon: TagIcon },
+    { href: "/admin/gallery", label: "Gallery Manager", icon: GalleryThumbnailsIcon },
+    { href: "/admin/announcements", label: "Announcements", icon: MegaphoneIcon },
+    { href: "/admin/news", label: "News Manager", icon: NewspaperIcon },
     { href: "/admin/analytics", label: "Analytics", icon: LucideGitGraph },
     { href: "/admin/sessions", label: "Active Sessions", icon: ShieldAlert },
   ];
